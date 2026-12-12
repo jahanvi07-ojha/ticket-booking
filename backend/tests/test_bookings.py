@@ -69,3 +69,8 @@ def test_seats_cannot_be_added_after_event_starts(admin, event, database):
     database.events.update_one({}, {"$set": {"starts_at": datetime(2020, 1, 1, tzinfo=timezone.utc)}})
     response = admin.post(f"/api/events/{event}/add-seats", {"seats": 5}, format="json")
     assert response.status_code == 400
+def test_my_bookings_show_new_date_after_reschedule(admin, user, event):
+    book(user, event, 1)
+    admin.put(f"/api/events/{event}", event_data(starts_at="2031-01-01T10:00:00Z"), format="json")
+    mine = user.get("/api/bookings/me").data["results"][0]
+    assert str(mine["starts_at"]).startswith("2031-01-01")
