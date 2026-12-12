@@ -74,3 +74,8 @@ def test_my_bookings_show_new_date_after_reschedule(admin, user, event):
     admin.put(f"/api/events/{event}", event_data(starts_at="2031-01-01T10:00:00Z"), format="json")
     mine = user.get("/api/bookings/me").data["results"][0]
     assert str(mine["starts_at"]).startswith("2031-01-01")
+def test_cancel_some_tickets_keeps_the_rest(user, event):
+    url = f"/api/bookings/{book(user, event, 10).data['id']}/cancel"
+    data = user.post(url, {"tickets": 3}, format="json").data
+    assert (data["status"], data["tickets"], data["total_price"]) == ("confirmed", 7, 700)
+    assert seats(user) == 3

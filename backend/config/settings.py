@@ -1,6 +1,7 @@
 import os
 
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-secret-change-me-in-production")
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",")
 DEBUG = os.getenv("DEBUG", "false") == "true"
 rINSTALLED_APPS = ["rest_framework"]
 MIDDLEWARE = []

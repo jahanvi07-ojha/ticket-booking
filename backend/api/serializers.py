@@ -17,6 +17,7 @@ class EventSerializer(serializers.Serializer):
     starts_at = serializers.DateTimeField()
     price = serializers.FloatField(min_value=0)
     seats = serializers.IntegerField(min_value=0)
+    image_url = serializers.CharField(max_length=500, required=False, allow_blank=True)
 
     def validate_code(self, code):
         return code.upper()
