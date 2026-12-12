@@ -64,3 +64,8 @@ def test_cancelled_booking_stays_rejected_after_event_is_deleted(admin, user, ev
     user.post(url)
     admin.delete(f"/api/events/{event}")
     assert user.post(url).status_code == 400
+
+def test_seats_cannot_be_added_after_event_starts(admin, event, database):
+    database.events.update_one({}, {"$set": {"starts_at": datetime(2020, 1, 1, tzinfo=timezone.utc)}})
+    response = admin.post(f"/api/events/{event}/add-seats", {"seats": 5}, format="json")
+    assert response.status_code == 400
