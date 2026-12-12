@@ -53,3 +53,6 @@ def test_search_rejects_reversed_range(user, query):
 def test_event_code_is_unique_ignoring_case(admin):
     create(admin)
     assert create(admin, code=" ev1 ").status_code == 409
+
+def test_search_rejects_unknown_category(user):
+    assert user.get("/api/events/search?category=movie").status_code == 400
