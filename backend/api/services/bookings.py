@@ -32,13 +32,13 @@ class BookingService:
         if booking["user_id"] != user_id:
             raise Forbidden("You can only cancel your own bookings.")
         if booking["status"] == "cancelled":
-            raise BadRequest("ALREADY_CANCELLED")
+            raise BadRequest(ALREADY_CANCELLED)
         # Read the live event: an admin may have rescheduled it.
         if self.events.find(booking["event_id"])["starts_at"] <= datetime.now(timezone.utc):
             raise BadRequest("The event has already started.")
         cancelled = self.bookings.mark_cancelled(booking_id)
         if not cancelled:
-            raise BadRequest("ALREADY_CANCELLED")
+            raise BadRequest(ALREADY_CANCELLED)
         self.events.add_seats(booking["event_id"], booking["tickets"])
         return cancelled
 

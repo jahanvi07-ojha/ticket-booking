@@ -27,3 +27,6 @@ def test_events_require_a_token():
 def test_email_is_not_case_sensitive():
     post("register", BODY)
     assert post("register", {**BODY, "email": "A@B.com"}).status_code == 409
+def test_spaces_in_password_are_kept():
+    post("register", {**BODY, "password": "password123 "})
+    assert post("login", BODY).status_code == 401
