@@ -4,7 +4,7 @@ from rest_framework import serializers
 
 class CredentialsSerializer(serializers.Serializer):
     email = serializers.EmailField()
-    password = serializers.CharField(min_length=8, max_length=128)
+    password = serializers.CharField(min_length=8, max_length=128, trim_whitespace=False)
     def validate_email(self, email):
         return email.lower()
 
