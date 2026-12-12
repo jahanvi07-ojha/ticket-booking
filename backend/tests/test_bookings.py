@@ -59,3 +59,8 @@ def test_non_object_body_is_rejected(user, event):
     response = user.post(f"/api/events/{event}/book", [2], format="json")
     assert response.status_code == 400
     assert seats(user) == 10
+def test_cancelled_booking_stays_rejected_after_event_is_deleted(admin, user, event):
+    url = f"/api/bookings/{book(user, event, 1).data['id']}/cancel"
+    user.post(url)
+    admin.delete(f"/api/events/{event}")
+    assert user.post(url).status_code == 400
