@@ -33,6 +33,12 @@ class SearchSerializer(serializers.Serializer):
     page = serializers.IntegerField(min_value=1, default=1)
     page_size = serializers.IntegerField(min_value=1, max_value=50, default=12)
 
+    def validate_category(self, category):
+        category = category.lower()
+        if category not in ["concert", "conference", "sports", "theatre"]:
+            raise serializers.ValidationError("Unknown category.")
+        return category
+
     def validate(self, data):
         for low, high in (("min_price", "max_price"), ("date_from", "date_to")):
             if low in data and high in data and data[low] > data[high]:
