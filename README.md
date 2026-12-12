@@ -106,6 +106,8 @@ cd backend
 cd ..\frontend
 npm test
 ```
+ADMIN LOGIN- EMAIL-admin@example.com
+              password-password123
 
 
 ## My AI Usage
