@@ -1,3 +1,5 @@
+from datetime import datetime, timezone
+
 from pymongo.errors import DuplicateKeyError
 
 from api.errors import BadRequest, Conflict
@@ -29,7 +31,8 @@ class EventService:
         self.events.delete(event_id)
 
     def add_seats(self, event_id, seats):
-        self.events.find(event_id)
+        if self.events.find(event_id)["starts_at"] <= datetime.now(timezone.utc):
+            raise BadRequest("The event has already started.")
         return self.events.add_seats(event_id, whole_number(seats, "seats"))
 
     def search(self, filters):
