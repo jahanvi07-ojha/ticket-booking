@@ -117,4 +117,4 @@ npm test
 - I used it to debug setup, Git, configuration and frontend errors, and to improve the design.
 - I set up and ran the project on my machine and made the commits, with Claude as co-author.
 
-The unedited chat history is in [`prompts/`](prompts/).
+The unedited chat history is https://claude.ai/share/3eaba07a-7fbf-4118-bce3-7cea8e6f3cbf this is the link of it.
