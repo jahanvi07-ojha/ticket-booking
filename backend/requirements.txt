@@ -1,0 +1,8 @@
+django
+djangorestframework
+pymongo
+pyjwt
+pytest
+pytest-django
+pytest-cov
+mongomock
