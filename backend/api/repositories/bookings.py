@@ -13,8 +13,14 @@ class BookingRepository(Repository):
     def has_active(self, event_id):
         return self.items.count_documents({"event_id": event_id, "status": "confirmed"}) > 0
 
-    def mark_cancelled(self, booking_id):
-        """Returns None if it was already cancelled."""
+    def mark_cancelled(self, booking_id, tickets):
+        """Returns None if the booking changed in the meantime."""
         return self.public(self.items.find_one_and_update(
-            {"_id": self.object_id(booking_id), "status": "confirmed"},
+            {"_id": self.object_id(booking_id), "status": "confirmed", "tickets": tickets},
             {"$set": {"status": "cancelled"}}, return_document=ReturnDocument.AFTER))
+
+    def reduce(self, booking_id, current, remaining, total_price):
+        return self.public(self.items.find_one_and_update(
+            {"_id": self.object_id(booking_id), "status": "confirmed", "tickets": current},
+            {"$set": {"tickets": remaining, "total_price": total_price}},
+            return_document=ReturnDocument.AFTER))

@@ -19,4 +19,5 @@ def mine(request):
 
 @api_view(["POST"])
 def cancel(request, booking_id):
-    return Response(booking_service.cancel(request.user.id, booking_id))
+    tickets = body_field(request, "tickets")
+    return Response(booking_service.cancel(request.user.id, booking_id, tickets))

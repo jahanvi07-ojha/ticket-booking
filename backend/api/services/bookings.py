@@ -27,18 +27,25 @@ class BookingService:
             self.events.add_seats(event_id, tickets)  # undo the reservation
             raise
 
-    def cancel(self, user_id, booking_id):
+    def cancel(self, user_id, booking_id, tickets=None):
         booking = self.bookings.find(booking_id)
         if booking["user_id"] != user_id:
             raise Forbidden("You can only cancel your own bookings.")
         if booking["status"] == "cancelled":
-            raise BadRequest(ALREADY_CANCELLED)
-        # Read the live event: an admin may have rescheduled it.
+            raise BadRequest("Booking is already cancelled.")
         if self.events.find(booking["event_id"])["starts_at"] <= datetime.now(timezone.utc):
             raise BadRequest("The event has already started.")
-        cancelled = self.bookings.mark_cancelled(booking_id)
+        if tickets is not None and tickets < booking["tickets"]:
+            remaining = booking["tickets"] - tickets
+            total = round(booking["total_price"] / booking["tickets"] * remaining, 2)
+            updated = self.bookings.reduce(booking_id, booking["tickets"], remaining, total)
+            if not updated:
+                raise BadRequest("The booking changed. Please try again.")
+            self.events.add_seats(booking["event_id"], tickets)
+            return updated
+        cancelled = self.bookings.mark_cancelled(booking_id, booking["tickets"])
         if not cancelled:
-            raise BadRequest(ALREADY_CANCELLED)
+            raise BadRequest("The booking changed. Please try again.")
         self.events.add_seats(booking["event_id"], booking["tickets"])
         return cancelled
 
