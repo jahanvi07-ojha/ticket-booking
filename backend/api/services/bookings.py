@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from api.errors import BadRequest, Forbidden
+from api.errors import BadRequest, Forbidden, NotFound
 
 from .events import whole_number
 
@@ -43,4 +43,11 @@ class BookingService:
         return cancelled
 
     def history(self, user_id):
-        return self.bookings.for_user(user_id)
+        return [self._current(booking) for booking in self.bookings.for_user(user_id)]
+
+    def _current(self, booking):
+        try:
+            event = self.events.find(booking["event_id"])
+        except NotFound:
+            return booking
+        return {**booking, "starts_at": event["starts_at"]}
