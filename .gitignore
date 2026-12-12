@@ -2,3 +2,6 @@ __pycache__/
 .env
 .coverage
 node_modules/
+.venv/
+node_modules/
+dist/
