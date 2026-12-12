@@ -2,8 +2,7 @@ import os
 
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-secret-change-me-in-production")
 DEBUG = os.getenv("DEBUG", "false") == "true"
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",")
-INSTALLED_APPS = ["rest_framework"]
+rINSTALLED_APPS = ["rest_framework"]
 MIDDLEWARE = []
 ROOT_URLCONF = "config.urls"
 USE_TZ = True
